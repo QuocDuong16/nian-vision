@@ -56,8 +56,10 @@ to list targets; `make quality-check` mirrors the Rust and UI gates from CI and
 runs the tooling-script tests, while `make audit` and `make outdated` inspect
 Rust and pnpm dependencies. `.github/workflows/ci.yml` runs that gate on `main`
 pushes, pull requests and manual dispatch as `Quality gate (toolchain, Rust, UI, scripts)`;
-a second job, `Release contract and media gate`, runs `make media-gate`,
-`make release-test` and `make release-version`.
+a second job, `Release contract and version checks`, runs `make release-test`
+and `make release-version`. `make media-gate` is not a separate CI step: it runs
+the full Rust/UI suite and needs the quality job's FFmpeg/dev setup; its
+media-specific coverage comes from that job and from `make release-test`.
 The outdated report resolves direct Rust dependencies through
 `cargo metadata` and the crates.io sparse index, so `[workspace.dependencies]`
 inheritance is included, and scans every pnpm workspace package, including

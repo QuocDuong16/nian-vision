@@ -91,7 +91,7 @@ jobs:
         run: make quality-check
 
   release-contract:
-    name: Release contract and media gate
+    name: Release contract and version checks
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -115,11 +115,10 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      # These contract gates are intentionally outside `make quality-check`
-      # and need no secrets, native media runtime or release credentials.
-      - name: Validate media release contract
-        run: make media-gate
-
+      # These gates need no secrets, native media runtime or release credentials.
+      # `make media-gate` is deliberately not run here: it executes the full
+      # Rust/UI suite and needs the same FFmpeg/dev setup as the quality job;
+      # its FFmpeg component contracts are covered by `make release-test`.
       - name: Run release-script contract tests
         run: make release-test
 
