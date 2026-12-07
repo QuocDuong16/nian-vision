@@ -130,11 +130,13 @@ are absent, the Windows manifest explicitly records `authenticode_signed: false`
 release policy variable can require Authenticode and fail closed. No certificate,
 password or private key is committed or written into build metadata.
 
-### Source remains authority; GitHub is release-only
+### Source remains authority; GitHub runs CI and releases
 
 The authoritative source repository owns commits, quality gates and version
-changes. GitHub is a one-way mirror used for release CI on hosted platform runners
-and for public GitHub Releases. Release tags originate on the source and must mirror
+changes. GitHub mirrors that source and runs both normal quality CI
+(`.github/workflows/ci.yml` on `main` pushes, pull requests and manual dispatch)
+and release CI (`.github/workflows/release.yml` on mirrored `v*` tags) on hosted
+platform runners; it also hosts public GitHub Releases. Release tags originate on the source and must mirror
 to the same Git object. Preflight proves the tag ref, `GITHUB_SHA`, mirror actor,
 default-branch reachability and tag/version convergence. GitHub release automation
 never creates tags, changes versions or pushes source back to the source repository.

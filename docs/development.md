@@ -54,7 +54,10 @@ pnpm --filter nian-ui build
 The root `Makefile` is the short interface for common checks. Run `make help`
 to list targets; `make quality-check` mirrors the Rust and UI gates from CI and
 runs the tooling-script tests, while `make audit` and `make outdated` inspect
-Rust and pnpm dependencies.
+Rust and pnpm dependencies. `.github/workflows/ci.yml` runs that gate on `main`
+pushes, pull requests and manual dispatch as `Quality gate (toolchain, Rust, UI, scripts)`;
+a second job, `Release contract and media gate`, runs `make media-gate`,
+`make release-test` and `make release-version`.
 The outdated report resolves direct Rust dependencies through
 `cargo metadata` and the crates.io sparse index, so `[workspace.dependencies]`
 inheritance is included, and scans every pnpm workspace package, including

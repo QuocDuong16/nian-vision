@@ -13,7 +13,7 @@ Nian Vision M0–M14 defines the v1 product. M15 hardens that accepted architect
 
 The authoritative source repository owns commits, quality gates and version changes. `make quality-check` runs formatting, workspace check, the full workspace/all-target/all-feature Clippy gate with warnings denied, workspace tests, dependency policy and frontend lint/typecheck/test/build.
 
-GitHub is a one-way mirror. `.github/workflows/release.yml` runs only for intentional `v*` tag pushes delivered by the configured mirror identity. It must never become duplicate normal CI.
+GitHub is a one-way mirror for source commits, but it also hosts normal quality CI. `.github/workflows/ci.yml` runs on pushes to `main`, pull requests and manual dispatch, reusing the local `make quality-check` gate plus the release-contract and media gates. `.github/workflows/release.yml` remains strictly tag-triggered: it runs only for intentional `v*` tag pushes delivered by the configured mirror identity and must never duplicate the normal CI gate.
 
 ### Release identity
 

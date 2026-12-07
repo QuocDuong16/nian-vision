@@ -76,7 +76,7 @@ Key properties:
 
 ## v1 production/release boundary
 
-GitHub receives a one-way mirror of the authoritative source and runs only the tag-triggered Windows/Linux release pipeline. The v1 package matrix is Linux x86_64 AppImage plus Windows x86_64 NSIS; both include the sibling media worker and pinned shared FFmpeg 8.0.3 runtime. Version/tag consistency is mechanically enforced before release compilation, and RC SemVer tags are prereleases that cannot replace the production `latest` updater channel. See ADR-0018 and `docs/releasing.md`.
+GitHub receives a one-way mirror of the authoritative source and runs normal quality CI on `main` pushes and pull requests plus the tag-triggered Windows/Linux release pipeline. The v1 package matrix is Linux x86_64 AppImage plus Windows x86_64 NSIS; both include the sibling media worker and pinned shared FFmpeg 8.0.3 runtime. Version/tag consistency is mechanically enforced before release compilation, and RC SemVer tags are prereleases that cannot replace the production `latest` updater channel. See ADR-0018 and `docs/releasing.md`.
 
 Authoritative `settings.sqlite3` is never automatically rebuilt on corruption. The recording and Event SQLite databases are derived indexes and may be quarantined/recreated; M15 retains at most four corrupt SQLite families for each index to keep repeated recovery evidence storage-bounded. Future schema versions fail closed rather than being mistaken for corruption.
 
