@@ -59,7 +59,7 @@ The outdated report resolves direct Rust dependencies through
 `cargo metadata` and the crates.io sparse index, so `[workspace.dependencies]`
 inheritance is included, and scans every pnpm workspace package, including
 `ui/`. Typecheck runs TypeScript 7 through the `@typescript/native` alias
-(`npm:typescript@7.0.2`), while the `typescript` name is aliased to
+(`npm:typescript@7.1.0-beta`), while the `typescript` name is aliased to
 `@typescript/typescript6@6.0.2` so `typescript-eslint` 8.x resolves the
 compiler its `<6.1.0` peer range requires; `tsc` is TS 7 and `tsc6` is the
 eslint-facing compiler. `make rust-machete` and `make coverage`

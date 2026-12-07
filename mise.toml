@@ -11,11 +11,11 @@ pnpm = "github:pnpm/pnpm"
 # mise.toml is the authoritative toolchain pin. CI and release scripts resolve
 # these values directly; rust-toolchain.toml and Cargo.toml mirror the Rust pin.
 # Update this file first, then run `mise lock`.
-rust = "1.100.0"
+rust = "1.100.1"
 # Keep the standalone pnpm binary ahead of Node's bundled executables in PATH.
-pnpm = "12.23.0"
-node = "26.13.1"
+pnpm = "12.26.0"
+node = "26.14.0"
 "cargo:cargo-audit" = "0.23.0"
-"cargo:cargo-deny" = "0.22.0"
-"cargo:cargo-llvm-cov" = "0.9.1"
+"cargo:cargo-deny" = "0.22.3"
+"cargo:cargo-llvm-cov" = "0.9.3"
 "cargo:cargo-machete" = "0.10.1"

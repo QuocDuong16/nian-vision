@@ -37,7 +37,7 @@ print_release_disk_diagnostics "Post-Tauri-build disk diagnostics before release
 desktop_sha_before="$(sha256sum "$desktop_binary" | awk '{ print $1 }')"
 [[ "$desktop_sha_before" =~ ^[0-9a-f]{64}$ ]] || { echo "unable to hash built Linux desktop executable" >&2; exit 1; }
 
-# Tauri CLI 2.11.4 `tauri bundle` resolves its project output directory to
+# Tauri CLI `tauri bundle` resolves its project output directory to
 # target/release and opens the main binary directly from that directory. Its
 # externalBin/AppImage custom-file inputs remain config-resolved paths under
 # dist/linux-x86_64, while icons/config stay in the source tree. Cargo's

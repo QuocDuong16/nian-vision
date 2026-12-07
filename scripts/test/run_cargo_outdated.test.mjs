@@ -162,7 +162,7 @@ test("rows report updates with breaking and MSRV notes", () => {
     ["serde", [{ vers: "1.0.229", yanked: false }]],
   ]);
 
-  const rows = buildRows(dependencies, indexByName, { rustVersion: "1.100.0" });
+  const rows = buildRows(dependencies, indexByName, { rustVersion: "1.100.1" });
   assert.deepEqual(rows, [
     {
       package: "clap",
