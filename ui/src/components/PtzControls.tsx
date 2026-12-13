@@ -148,7 +148,11 @@ export function PtzControls({
       title={label}
       onPointerDown={(event) => {
         event.preventDefault();
-        event.currentTarget.setPointerCapture?.(event.pointerId);
+        try {
+          event.currentTarget.setPointerCapture?.(event.pointerId);
+        } catch {
+          // Capture is best-effort: a stale pointer must not block movement.
+        }
         void begin(direction);
       }}
       onPointerUp={release}

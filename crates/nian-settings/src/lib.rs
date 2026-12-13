@@ -926,5 +926,5 @@ fn invalid_domain(error: nian_domain::DomainError) -> SettingsError {
 }
 
 fn is_unique_constraint(error: &rusqlite::Error) -> bool {
-    matches!(error, rusqlite::Error::SqliteFailure(code, _) if code.extended_code == 1555 || code.extended_code == 2067)
+    matches!(error.sqlite_extended_error_code(), Some(1555 | 2067))
 }
