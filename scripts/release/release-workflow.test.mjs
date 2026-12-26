@@ -185,8 +185,9 @@ test("release trust contract proves mirrored tag version SHA actor and default-b
 
 test("Linux container build explicitly executes run steps with Bash", () => {
   const linux = jobBody("build-linux");
-  const rustVersion = misePin("rust").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  assert.match(linux, new RegExp(`container:\\n      image: rust:${rustVersion}-bookworm`));
+  // Digest-pinned bookworm base image; the authoritative Rust pin can be newer
+  // than the published official image and is installed via rustup from mise.toml.
+  assert.match(linux, /container:\n      image: rust:\d+\.\d+\.\d+-bookworm@sha256:[0-9a-f]{64}/);
   assert.match(linux, /defaults:\n      run:\n        shell: bash/);
   assert.match(linux, /set -Eeuo pipefail/);
   assert.match(linux, /\[\[/);

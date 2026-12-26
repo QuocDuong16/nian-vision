@@ -281,10 +281,10 @@ test("Windows build provisions and preflights pinned Rust quality components bef
 });
 
 test("release toolchain pins come from mise.toml", () => {
-  const rustVersion = misePin("rust").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const nodeVersion = misePin("node");
   const pnpmVersion = misePin("pnpm");
-  assert.match(workflow, new RegExp(`image: rust:${rustVersion}-bookworm@sha256:[0-9a-f]{64}`));
+  // Digest-pinned bookworm base image; rustup installs the exact mise.toml Rust pin.
+  assert.match(workflow, /image: rust:\d+\.\d+\.\d+-bookworm@sha256:[0-9a-f]{64}/);
   assert.equal(workflow.includes(`node-v${nodeVersion}-win-x64.zip`), false);
   assert.equal(workflow.includes(`pnpm-win32-x64-${pnpmVersion}.zip`), false);
   assert.match(workflow, /scripts\/toolchain-pins\.sh/);

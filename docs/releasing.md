@@ -162,11 +162,13 @@ jobs, not public release authority.
 
 ### Linux build and signing
 
-`build-linux` runs on `ubuntu-24.04` with the actual compilation inside the
-mise-pinned Rust bookworm container, preserving the accepted Debian 12/glibc
-2.36 baseline. It resolves Node and standalone pnpm from `mise.toml`/`mise.lock`
-and preserves the existing Linux M8 gates: exact
-source/tag/version, SHA-256-pinned FFmpeg 8.0.3, LGPL/shared checks, media fixtures,
+`build-linux` runs on `ubuntu-24.04` with the actual compilation inside a
+digest-pinned Rust bookworm base container, preserving the accepted Debian 12/glibc
+2.36 baseline; the exact mise-pinned Rust toolchain is installed via rustup so a
+newly released Rust pin does not have to wait for the official image tag. It
+resolves Node and standalone pnpm from `mise.toml`/`mise.lock` and preserves the
+existing Linux M8 gates: exact source/tag/version, SHA-256-pinned FFmpeg 8.0.3,
+LGPL/shared checks, media fixtures,
 Rust fmt/clippy/workspace tests, clean staged worker smoke and actual AppImage
 worker/desktop smoke. It produces an unsigned AppImage input and the staged runtime
 without receiving private release secrets.

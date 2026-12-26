@@ -74,6 +74,8 @@ jobs:
     needs: release-preflight
     runs-on: ubuntu-24.04
     timeout-minutes: 120
+    # Digest-pinned Debian 12/glibc 2.36 Rust base; the authoritative Rust
+    # version is installed via rustup from mise.toml below.
     container:
       image: rust:1.100.1-bookworm@sha256:e8e9a26557403bec5a37ba8b0c3f57ec0992f984ade7dee820071ab418a86b85
     defaults:
